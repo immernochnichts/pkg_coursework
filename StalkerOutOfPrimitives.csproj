@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>StalkerOutOfPrimitives</RootNamespace>
+    <AssemblyName>StalkerOutOfPrimitives</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>1</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Tao.DevIl, Version=1.6.8.3, Culture=neutral, PublicKeyToken=7ec4053013524957, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\..\Program Files (x86)\TaoFramework\bin\Tao.DevIl.dll</HintPath>
+    </Reference>
+    <Reference Include="Tao.FreeGlut, Version=2.4.0.2, Culture=neutral, PublicKeyToken=6e602a6ad6c0d06d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\..\Program Files (x86)\TaoFramework\bin\Tao.FreeGlut.dll</HintPath>
+    </Reference>
+    <Reference Include="Tao.OpenGl, Version=2.1.0.12, Culture=neutral, PublicKeyToken=1ca010269a4501ef, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\..\Program Files (x86)\TaoFramework\bin\Tao.OpenGl.dll</HintPath>
+    </Reference>
+    <Reference Include="Tao.Platform.Windows, Version=1.0.0.5, Culture=neutral, PublicKeyToken=701104b2da67a104, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\..\Program Files (x86)\TaoFramework\bin\Tao.Platform.Windows.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FpsController.cs" />
+    <Compile Include="OrbitCamera.cs" />
+    <Compile Include="PdaGame\PdaGameScene.cs" />
+    <Compile Include="Gfx\Texture.cs" />
+    <Compile Include="Gfx\TextureManager.cs" />
+    <Compile Include="Gfx\Textured.cs" />
+    <Compile Include="Gfx\GameTextures.cs" />
+    <Compile Include="Laboratory3D\BarrelMesh.cs" />
+    <Compile Include="Laboratory3D\BarrelStand.cs" />
+    <Compile Include="Laboratory3D\RevolutionBody.cs" />
+    <Compile Include="Laboratory3D\FlaskStand.cs" />
+    <Compile Include="Laboratory3D\CollisionStand.cs" />
+    <Compile Include="Laboratory3D\SoundEngine.cs" />
+    <Compile Include="Laboratory3D\LaboratoryScene.cs" />
+    <Compile Include="Stalker3D\BaseScene3D.cs" />
+    <Compile Include="Stalker3D\ZoneScene.cs" />
+    <Compile Include="Stalker3D\BrickBuilding.cs" />
+    <Compile Include="Stalker3D\HollowWalls.cs" />
+    <Compile Include="Stalker3D\Barracks.cs" />
+    <Compile Include="Form1.Scenes.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="lab6_stasyuk\anBrush.cs" />
+    <Compile Include="lab6_stasyuk\anEngine.cs" />
+    <Compile Include="lab6_stasyuk\anLayer.cs" />
+    <Compile Include="lab6_stasyuk\RasterEditorScene.cs" />
+    <Compile Include="lab7_stasyuk\anFilters.cs" />
+    <Compile Include="lab7_stasyuk\RasterFiltersMenu.cs" />
+    <Compile Include="lab8_stasyuk\anSpline.cs" />
+    <Compile Include="lab8_stasyuk\anSplineEditor.cs" />
+    <Compile Include="lab8_stasyuk\RasterSplinesMenu.cs" />
+    <Compile Include="lab9_stasyuk\anTransform.cs" />
+    <Compile Include="lab9_stasyuk\RasterTransformPanel.cs" />
+    <Compile Include="lab10_stasyuk\anFractal.cs" />
+    <Compile Include="lab10_stasyuk\RasterFractalPanel.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icons\01_pencil.png">
+      <LogicalName>icons.01_pencil.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icons\02_cross.png">
+      <LogicalName>icons.02_cross.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icons\03_brush.png">
+      <LogicalName>icons.03_brush.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icons\04_eraser.png">
+      <LogicalName>icons.04_eraser.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icons\05_initials.png">
+      <LogicalName>icons.05_initials.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icons\06_layer_add.png">
+      <LogicalName>icons.06_layer_add.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icons\07_layer_del.png">
+      <LogicalName>icons.07_layer_del.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Icons\08_contour.png">
+      <LogicalName>icons.08_contour.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sounds\balls_clack.wav">
+      <LogicalName>sounds.balls_clack.wav</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sounds\wall_hit.wav">
+      <LogicalName>sounds.wall_hit.wav</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sounds\barrel_hit.wav">
+      <LogicalName>sounds.barrel_hit.wav</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="brush-1.bmp">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if exist "$(ProjectDir)Textures" xcopy "$(ProjectDir)Textures" "$(TargetDir)Textures" /E /I /Y /D /Q
+for %25%25f in (DevIL.dll ILU.dll ILUT.dll) do if exist "%25ProgramFiles(x86)%25\TaoFramework\bin\%25%25f" copy /Y "%25ProgramFiles(x86)%25\TaoFramework\bin\%25%25f" "$(TargetDir)" &gt;nul
+exit 0</PostBuildEvent>
+  </PropertyGroup>
+</Project>

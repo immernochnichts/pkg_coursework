@@ -1,0 +1,65 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\coursework\\3\\StalkerOutOfPrimitives\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|c:\\users\\\u0430\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u043F\u043A\u0433\\coursework\\3\\stalkeroutofprimitives\\gfx\\textured.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:gfx\\textured.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\coursework\\3\\StalkerOutOfPrimitives\\laboratory3d\\collisionstand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:laboratory3d\\collisionstand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Textured.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\coursework\\3\\StalkerOutOfPrimitives\\Gfx\\Textured.cs",
+              "RelativeDocumentMoniker": "Gfx\\Textured.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\coursework\\3\\StalkerOutOfPrimitives\\Gfx\\Textured.cs",
+              "RelativeToolTip": "Gfx\\Textured.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAlwAwAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T22:56:02.132Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CollisionStand.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\coursework\\3\\StalkerOutOfPrimitives\\Laboratory3D\\CollisionStand.cs",
+              "RelativeDocumentMoniker": "Laboratory3D\\CollisionStand.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\coursework\\3\\StalkerOutOfPrimitives\\Laboratory3D\\CollisionStand.cs",
+              "RelativeToolTip": "Laboratory3D\\CollisionStand.cs",
+              "ViewState": "AgIAALUBAAAAAAAAAAD4v8sBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T12:46:27.247Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
