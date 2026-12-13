@@ -131,7 +131,6 @@ def idx(i, j): return i * n + j + 1        # индексы OBJ с единиц�
 with open(DST, 'w', encoding='utf-8', newline='\n') as f:
     f.write('# Ландшафт для сцены "Зона": %d x %d узлов, шаг %.1f м\n' % (n, n, STEP))
     f.write('# получен скриптом tools/make_landscape.py из игрового ландшафта (дыры заделаны, территория выровнена)\n')
-    f.write('o landscape\n')
     for i in range(n):
         for j in range(n):
             f.write('v %.3f %.3f %.3f\n' % (X[i, j], Y[i, j], Z[i, j]))
@@ -141,12 +140,26 @@ with open(DST, 'w', encoding='utf-8', newline='\n') as f:
     for i in range(n):
         for j in range(n):
             f.write('vn %.4f %.4f %.4f\n' % tuple(N[i, j]))
-    f.write('s 1\n')
+    # ландшафт состоит из 5 подобъектов: центр (территория сцены и ее окрестности)
+    # и четыре сектора вокруг него; вершины общие, поэтому швов между подобъектами нет
+    parts = collections.OrderedDict((k, []) for k in
+        ('landscape_center', 'landscape_front', 'landscape_back', 'landscape_left', 'landscape_right'))
+    CENTER = 48.0
     for i in range(n - 1):
         for j in range(n - 1):
+            cx = 0.5 * (X[i, j] + X[i + 1, j])
+            cz = 0.5 * (Z[i, j] + Z[i, j + 1])
+            if abs(cx) <= CENTER and abs(cz) <= CENTER: name = 'landscape_center'
+            elif abs(cz) >= abs(cx): name = 'landscape_front' if cz > 0 else 'landscape_back'
+            else: name = 'landscape_right' if cx > 0 else 'landscape_left'
             a = idx(i, j); b = idx(i, j + 1); c = idx(i + 1, j); e = idx(i + 1, j + 1)
             # обход против часовой стрелки при взгляде сверху (нормаль вверх)
-            f.write('f %d/%d/%d %d/%d/%d %d/%d/%d\n' % (a, a, a, b, b, b, c, c, c))
-            f.write('f %d/%d/%d %d/%d/%d %d/%d/%d\n' % (c, c, c, b, b, b, e, e, e))
+            parts[name].append('f %d/%d/%d %d/%d/%d %d/%d/%d\n' % (a, a, a, b, b, b, c, c, c))
+            parts[name].append('f %d/%d/%d %d/%d/%d %d/%d/%d\n' % (c, c, c, b, b, b, e, e, e))
+    for name, lines in parts.items():
+        f.write('o %s\n' % name)
+        f.write('s 1\n')
+        f.writelines(lines)
+        print(name, len(lines), 'треугольников')
 print('записано', DST, 'высоты: %.2f .. %.2f' % (Y.min(), Y.max()))
 np.save('terrain_Y.npy', Y)
