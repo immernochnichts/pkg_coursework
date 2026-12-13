@@ -5,6 +5,7 @@ using lab6_stasyuk;
 using Stalker3D;
 using Laboratory3D;
 using PdaGame;
+using lab14_stasyuk;
 
 namespace StalkerOutOfPrimitives
 {
@@ -36,6 +37,13 @@ namespace StalkerOutOfPrimitives
         private System.Windows.Forms.Button buttonSnapshot;
         private System.Windows.Forms.Button buttonBackToGame;
         private System.Windows.Forms.Button buttonControlsBack;
+
+        // раздел меню "Настройки"
+        private Panel settingsPanel;
+        private Label labelSettings;
+        private Label labelSettingsHelp;
+        private System.Windows.Forms.Button buttonImportedModels;
+        private System.Windows.Forms.Button buttonSettingsBack;
 
         // FPS-управление и 3D сцена "Зона"
         private FpsController fps;
@@ -149,6 +157,53 @@ namespace StalkerOutOfPrimitives
 
             controlsPanel.Visible = false;
             this.Controls.Add(controlsPanel);
+
+            // ---------------------------------------------------------
+            // МЕНЮ "НАСТРОЙКИ"
+            // ---------------------------------------------------------
+            settingsPanel = new Panel();
+            settingsPanel.BackColor = Color.FromArgb(18, 20, 18);
+            settingsPanel.BorderStyle = BorderStyle.FixedSingle;
+            settingsPanel.Size = new Size(420, 300);
+            settingsPanel.Name = "settingsPanel";
+
+            labelSettings = new Label();
+            labelSettings.AutoSize = false;
+            labelSettings.BackColor = Color.Transparent;
+            labelSettings.Font = new Font("Arial", 24F, FontStyle.Bold);
+            labelSettings.ForeColor = Color.FromArgb(150, 180, 120);
+            labelSettings.Location = new Point(20, 25);
+            labelSettings.Size = new Size(378, 45);
+            labelSettings.Text = "Н А С Т Р О Й К И";
+            labelSettings.TextAlign = ContentAlignment.MiddleCenter;
+
+            buttonImportedModels = CreateMenuButton("", 95, false);
+            buttonImportedModels.Size = new Size(330, 42);
+            buttonImportedModels.Click += new EventHandler(buttonImportedModels_Click);
+
+            labelSettingsHelp = new Label();
+            labelSettingsHelp.AutoSize = false;
+            labelSettingsHelp.BackColor = Color.Transparent;
+            labelSettingsHelp.Font = new Font("Arial", 10F);
+            labelSettingsHelp.ForeColor = Color.FromArgb(170, 180, 165);
+            labelSettingsHelp.Location = new Point(45, 150);
+            labelSettingsHelp.Size = new Size(330, 70);
+            labelSettingsHelp.Text =
+                "Импортированные модели (загруженные из файлов OBJ) относятся к сцене \"Зона\". " +
+                "Скрытые модели не отображаются, и на их месте можно ходить.";
+
+            buttonSettingsBack = CreateMenuButton("НАЗАД", 235, true);
+            buttonSettingsBack.Size = new Size(330, 42);
+            buttonSettingsBack.Click += new EventHandler(buttonSettingsBack_Click);
+
+            settingsPanel.Controls.Add(labelSettings);
+            settingsPanel.Controls.Add(buttonImportedModels);
+            settingsPanel.Controls.Add(labelSettingsHelp);
+            settingsPanel.Controls.Add(buttonSettingsBack);
+
+            settingsPanel.Visible = false;
+            this.Controls.Add(settingsPanel);
+            UpdateImportedModelsButton();
         }
 
         /// <summary>
@@ -202,6 +257,49 @@ namespace StalkerOutOfPrimitives
             scenesPanel.Visible = true;
             scenesPanel.BringToFront();
             buttonScene2D.Focus();
+        }
+
+        // ---------------------------------------------------------
+        // РАЗДЕЛ МЕНЮ "НАСТРОЙКИ"
+        // ---------------------------------------------------------
+
+        /// <summary>
+        /// Показывает раздел "Настройки" вместо главного меню паузы.
+        /// </summary>
+        private void ShowSettingsPanel()
+        {
+            pausePanel.Visible = false;
+            scenesPanel.Visible = false;
+            controlsPanel.Visible = false;
+
+            UpdateImportedModelsButton();
+
+            CenterPausePanel();
+            settingsPanel.Visible = true;
+            settingsPanel.BringToFront();
+            buttonImportedModels.Focus();
+        }
+
+        // подпись кнопки зависит от текущего состояния
+        private void UpdateImportedModelsButton()
+        {
+            buttonImportedModels.Text = ImportedModels.Visible
+                ? "СКРЫТЬ ИМПОРТИРОВАННЫЕ МОДЕЛИ"
+                : "ПОКАЗАТЬ ИМПОРТИРОВАННЫЕ МОДЕЛИ";
+        }
+
+        private void buttonImportedModels_Click(object sender, EventArgs e)
+        {
+            ImportedModels.Visible = !ImportedModels.Visible;
+            UpdateImportedModelsButton();
+        }
+
+        private void buttonSettingsBack_Click(object sender, EventArgs e)
+        {
+            settingsPanel.Visible = false;
+            pausePanel.Visible = true;
+            pausePanel.BringToFront();
+            buttonContinue.Focus();
         }
 
         // ---------------------------------------------------------

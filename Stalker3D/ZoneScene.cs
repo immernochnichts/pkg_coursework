@@ -7,6 +7,7 @@ using Tao.OpenGl;
 using Tao.Platform.Windows;
 using StalkerOutOfPrimitives;
 using StalkerOutOfPrimitives.Gfx;
+using lab14_stasyuk;
 
 namespace Stalker3D
 {
@@ -27,11 +28,13 @@ namespace Stalker3D
     /// <summary>
     /// 3D сцена "Зона": упрощенная территория блокпоста на Кордоне, обнесенная забором.
     /// Территория: ограждение из бетонных столбов и деревянных панелей, бетонная площадка, ангар с шиферной крышей,
-    /// кирпичное двухэтажное здание, две сторожевые вышки, штабель ящиков, будка, мачта с прожекторами,
+    /// кирпичное двухэтажное здание, две сторожевые вышки, будка, мачта с прожекторами,
     /// ворота и шлагбаум. Небо - кубическая карта (шесть текстур). Все объекты строятся из примитивов OpenGL
     /// (параллелепипеды, призмы, цилиндры), модели из графических редакторов не используются.
     /// Циклическая анимация: вращаются прожекторы мачты, поднимается и опускается шлагбаум.
     /// По сцене можно ходить (класс FpsController), стены, здания и ограждение непроходимы.
+    /// Кроме того, в сцену загружаются модели из файлов OBJ (ландшафт, УАЗ, БТР, костер); их можно скрыть в меню Настройки,
+    /// тогда сцена возвращается к плоской земле и объектам из примитивов.
     /// </summary>
     public class ZoneScene
     {
@@ -77,6 +80,12 @@ namespace Stalker3D
 
         // казарма (полая, с тамбуром)
         private Barracks barracks = new Barracks();
+
+        // модели, импортированные из файлов OBJ (см. lab14_stasyuk)
+        private List<ModelInstance> models = new List<ModelInstance>();
+
+        // импортированный ландшафт (рельеф с холмами); пока он не загружен или скрыт, земля плоская
+        private ModelInstance terrain = new ModelInstance("Models/zone/landscape.obj", "zone", 0f, 0f, 0f, 0f, 1f);
 
         public ZoneScene(SimpleOpenGlControl openGlControl, FpsController controller)
         {
@@ -140,6 +149,7 @@ namespace Stalker3D
             Glu.gluQuadricTexture(quadric, Gl.GL_TRUE);
 
             BuildObstacles();
+            BuildModels();
 
             // наблюдатель стоит на дороге перед воротами и смотрит на территорию
             fps.X = -6f;
@@ -228,9 +238,6 @@ namespace Stalker3D
             // кирпичное здание: стены с дверными проемами и стойки навеса
             brick.AddObstacles(obstacles);
 
-            // штабель ящиков
-            obstacles.Add(new Obstacle(-18.2f, -12.7f, -14.0f, -5.7f));
-
             // вышки, будка и мачта
             obstacles.Add(new Obstacle(-23.2f, -17.2f, -20.8f, -14.8f));
             obstacles.Add(new Obstacle(20.8f, 14.8f, 23.2f, 17.2f));
@@ -238,8 +245,54 @@ namespace Stalker3D
             obstacles.Add(new Obstacle(-2.4f, 5.6f, -1.6f, 6.4f));
         }
 
+        // импортированные модели: файлы моделей лежат в папке Models/zone, текстуры - в Textures/zone/models
+        private void BuildModels()
+        {
+            if (models.Count > 0)
+                return;
+
+            // ландшафт: на него накладывается трава сцены, начало координат модели совпадает с центром территории;
+            // территория (забор, здания, дорога) лежит на ровном месте, дыры игрового ландшафта заделаны
+            terrain.Solid = false;
+            terrain.Model.ForcedTexture = GameTextures.ZoneGrassName;
+            terrain.Model.ForcedR = 0.45f;
+            terrain.Model.ForcedG = 0.50f;
+            terrain.Model.ForcedB = 0.34f;
+
+            // параметры: файл, папка текстур, X, Y (уровень земли), Z, поворот (градусы), масштаб
+            // УАЗ и БТР стоят рядом на бетонной площадке слева от прохода от ворот (одинаковый поворот, зазор около 1,7 м)
+            ModelInstance uaz = new ModelInstance("Models/zone/uaz.obj", "zone/models", 3.5f, 0f, 11f, 25f, 1f);
+            uaz.Centered = true;
+            models.Add(uaz);
+
+            ModelInstance btr = new ModelInstance("Models/zone/btr.obj", "zone/models", 7.4f, 0f, 9.2f, 25f, 1f);
+            btr.Centered = true;
+            models.Add(btr);
+
+            // костер стоит на месте убранного штабеля ящиков перед входом в казарму; модель из игры крупная, поэтому масштаб 0,5
+            ModelInstance fire = new ModelInstance("Models/zone/campfire.obj", "zone/models", -16.1f, 0f, -9.2f, 0f, 0.5f);
+            fire.Centered = true;
+            models.Add(fire);
+        }
+
+        // камера идет по рельефу ландшафта: высота глаз отсчитывается от поверхности земли под наблюдателем
+        private void UpdateEyeHeight()
+        {
+            float h;
+            if (terrain.GetGroundHeight(fps.X, fps.Z, out h))
+                fps.Y = h + EyeHeight;
+            else
+                fps.Y = EyeHeight;
+        }
+
         private bool Blocked(float x, float z)
         {
+            for (int i = 0; i < models.Count; i++)
+            {
+                if (models[i].Blocks(x, z, PlayerRadius))
+                    return true;
+            }
+
             for (int i = 0; i < obstacles.Count; i++)
             {
                 Obstacle o = obstacles[i];
@@ -280,6 +333,7 @@ namespace Stalker3D
             float oldZ = fps.Z;
             fps.Update();
             ResolveCollisions(oldX, oldZ);
+            UpdateEyeHeight();
 
             time = (float)clock.Elapsed.TotalSeconds;
 
@@ -299,12 +353,12 @@ namespace Stalker3D
             DrawGate();
             barracks.Draw();
             brick.Draw();
-            DrawCrates();
             DrawShed();
             DrawWatchTower(-22f, -16f, 0f);
             DrawWatchTower(22f, 16f, 180f);
             DrawMast();
             DrawBarrier();
+            DrawImportedModels();
 
             Gl.glFlush();
             AnT.Invalidate();
@@ -375,10 +429,22 @@ namespace Stalker3D
 
         private void DrawGround()
         {
-            // трава
-            Textured.Begin(GameTextures.ZoneGrass);
-            Textured.Color(0.45f, 0.50f, 0.34f, false);
-            Textured.FloorQuad(-150f, -150f, 150f, 150f, 0f, 0.25f);
+            // импортированный ландшафт с холмами (территория внутри него идеально ровная, y = 0)
+            // или, если он скрыт в меню Настройки, плоская земля из одного прямоугольника
+            bool hills = terrain.IsActive;
+            if (hills)
+            {
+                terrain.Draw();
+            }
+            else
+            {
+                Textured.Begin(GameTextures.ZoneGrass);
+                Textured.Color(0.45f, 0.50f, 0.34f, false);
+                Textured.FloorQuad(-150f, -150f, 150f, 150f, 0f, 0.25f);
+            }
+
+            // дорога доходит до края ровной территории ландшафта (на плоской земле тянется дальше)
+            float roadHalf = hills ? 27f : 150f;
 
             // бетонная площадка внутри ограждения и полоса бетона у ворот
             // (небольшое смещение глубины не дает ей мерцать на траве)
@@ -391,7 +457,7 @@ namespace Stalker3D
 
             // дорога вдоль южной стороны (темнее площадки)
             Textured.Color(0.30f, 0.30f, 0.33f, false);
-            Textured.FloorQuad(-150f, 18.3f, 150f, 30f, 0.02f, 0.2f);
+            Textured.FloorQuad(-roadHalf, 18.3f, roadHalf, 30f, 0.02f, 0.2f);
             Textured.End();
             Gl.glDisable(Gl.GL_POLYGON_OFFSET_FILL);
         }
@@ -533,32 +599,6 @@ namespace Stalker3D
         // МЕЛКИЕ ОБЪЕКТЫ
         // ---------------------------------------------------------
 
-        // штабель ящиков: сетка 3 x 5, ящики стоят в один или два яруса
-        private void DrawCrates()
-        {
-            Textured.Begin(GameTextures.ZoneWood);
-            Textured.Color(0.65f, 0.55f, 0.42f, false);
-            for (int i = 0; i < 3; i++)
-            {
-                for (int j = 0; j < 5; j++)
-                {
-                    float cx = -17.5f + 1.4f * i;
-                    float cz = -12f + 1.4f * j;
-                    float turn = ((i * 7 + j * 13) % 5 - 2) * 3f;
-                    int levels = ((i + j) % 2 == 0) ? 2 : 1;
-                    for (int k = 0; k < levels; k++)
-                    {
-                        Gl.glPushMatrix();
-                        Gl.glTranslatef(cx, 0.55f + 1.1f * k, cz);
-                        Gl.glRotatef(turn, 0f, 1f, 0f);
-                        Textured.Box(1.1f, 1.1f, 1.1f, 0.9f);
-                        Gl.glPopMatrix();
-                    }
-                }
-            }
-            Textured.End();
-        }
-
         // дощатая будка в северо-восточном углу
         private void DrawShed()
         {
@@ -670,6 +710,22 @@ namespace Stalker3D
                 BoxAt(0.4f + 0.8f * i, 0f, 0f, 0.8f, 0.14f, 0.14f, 1f);
             }
             Gl.glPopMatrix();
+        }
+
+        // ---------------------------------------------------------
+        // ИМПОРТИРОВАННЫЕ МОДЕЛИ
+        // ---------------------------------------------------------
+
+        // рисуются, если не отключены в меню Настройки (ImportedModels.Visible)
+        private void DrawImportedModels()
+        {
+            if (!ImportedModels.Visible)
+                return;
+
+            Textured.End();
+            Gl.glColor3f(1f, 1f, 1f);
+            for (int i = 0; i < models.Count; i++)
+                models[i].Draw();
         }
 
         // ---------------------------------------------------------

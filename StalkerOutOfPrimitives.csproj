@@ -101,6 +101,8 @@
     <Compile Include="lab9_stasyuk\RasterTransformPanel.cs" />
     <Compile Include="lab10_stasyuk\anFractal.cs" />
     <Compile Include="lab10_stasyuk\RasterFractalPanel.cs" />
+    <Compile Include="lab14_stasyuk\anModelLoader.cs" />
+    <Compile Include="lab14_stasyuk\ModelInstance.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -165,6 +167,7 @@
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>if exist "$(ProjectDir)Textures" xcopy "$(ProjectDir)Textures" "$(TargetDir)Textures" /E /I /Y /D /Q
+if exist "$(ProjectDir)Models" xcopy "$(ProjectDir)Models" "$(TargetDir)Models" /E /I /Y /D /Q
 for %25%25f in (DevIL.dll ILU.dll ILUT.dll) do if exist "%25ProgramFiles(x86)%25\TaoFramework\bin\%25%25f" copy /Y "%25ProgramFiles(x86)%25\TaoFramework\bin\%25%25f" "$(TargetDir)" &gt;nul
 exit 0</PostBuildEvent>
   </PropertyGroup>

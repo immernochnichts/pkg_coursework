@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using Tao.OpenGl;
 using Tao.FreeGlut;
 using Tao.Platform.Windows;
+using lab14_stasyuk;
 
 namespace StalkerOutOfPrimitives
 {
@@ -82,6 +83,7 @@ namespace StalkerOutOfPrimitives
             {
                 scenesPanel.Visible = false;
                 controlsPanel.Visible = false;
+                settingsPanel.Visible = false;
                 pausePanel.Visible = true;
 
                 pausePanel.BringToFront();
@@ -95,6 +97,7 @@ namespace StalkerOutOfPrimitives
                 pausePanel.Visible = false;
                 scenesPanel.Visible = false;
                 controlsPanel.Visible = false;
+                settingsPanel.Visible = false;
 
                 AnT.Focus();
             }
@@ -130,6 +133,7 @@ namespace StalkerOutOfPrimitives
             CenterPanel(pausePanel);
             CenterPanel(scenesPanel);
             CenterPanel(controlsPanel);
+            CenterPanel(settingsPanel);
         }
 
         private void CenterPanel(Panel panel)
@@ -166,11 +170,8 @@ namespace StalkerOutOfPrimitives
 
         private void buttonSettings_Click(object sender, EventArgs e)
         {
-            MessageBox.Show(
-                "Здесь позднее будут настройки графики и эффектов.",
-                "Настройки",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            // раздел "Настройки" (см. Form1.Scenes.cs)
+            ShowSettingsPanel();
         }
 
         private void buttonControls_Click(object sender, EventArgs e)
