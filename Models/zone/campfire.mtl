@@ -1,0 +1,32 @@
+# Blender 4.3.2 MTL File: 'None'
+# www.blender.org
+
+newmtl fx\fx_wood_fire
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd G:/TT2/S.T.A.L.K.E.R. Тайные Тропы 2/gamedata0/textures/fx/fx_wood_fire.dds
+map_d G:/TT2/S.T.A.L.K.E.R. Тайные Тропы 2/gamedata0/textures/fx/fx_wood_fire.dds
+
+newmtl mtl\mtl_bochka_01
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd G:/TT2/S.T.A.L.K.E.R. Тайные Тропы 2/gamedata0/textures/mtl/mtl_bochka_01.dds
+map_d G:/TT2/S.T.A.L.K.E.R. Тайные Тропы 2/gamedata0/textures/mtl/mtl_bochka_01.dds
+
+newmtl ston\ston_briks_iov_dirt_01
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd G:/TT2/S.T.A.L.K.E.R. Тайные Тропы 2/gamedata0/textures/ston/ston_briks_iov_dirt_01.dds
+map_d G:/TT2/S.T.A.L.K.E.R. Тайные Тропы 2/gamedata0/textures/ston/ston_briks_iov_dirt_01.dds

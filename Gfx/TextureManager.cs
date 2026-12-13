@@ -111,6 +111,32 @@ namespace StalkerOutOfPrimitives.Gfx
             return null;
         }
 
+        /// <summary>
+        /// Ищет файл текстуры по имени (без пути) во всех подпапках Textures. Возвращает путь относительно
+        /// папки Textures (с расширением), который можно передать в Get, или null, если файла нет нигде.
+        /// </summary>
+        public static string FindByFileName(string fileNameWithoutExtension)
+        {
+            foreach (string root in GetRoots())
+            {
+                foreach (string ext in Extensions)
+                {
+                    string[] found;
+                    try
+                    {
+                        found = Directory.GetFiles(root, fileNameWithoutExtension + ext, SearchOption.AllDirectories);
+                    }
+                    catch (Exception)
+                    {
+                        continue;
+                    }
+                    if (found.Length > 0)
+                        return found[0].Substring(root.Length).TrimStart('\\', '/').Replace('\\', '/');
+                }
+            }
+            return null;
+        }
+
         private static List<string> GetRoots()
         {
             if (roots == null)
