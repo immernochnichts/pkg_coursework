@@ -50,6 +50,12 @@ namespace StalkerOutOfPrimitives
         // нажатые клавиши
         private HashSet<Keys> pressed = new HashSet<Keys>();
 
+        /// <summary>
+        /// Нажатие клавиши, не относящейся к ходьбе (один раз за нажатие, без автоповтора), пока управление включено.
+        /// Сцена использует его для действий: взрыв, восстановление и т. п.
+        /// </summary>
+        public event KeyEventHandler ActionKey;
+
         // таймер для вычисления времени между кадрами
         private Stopwatch stopwatch = new Stopwatch();
         private long lastTicks = 0;
@@ -184,12 +190,16 @@ namespace StalkerOutOfPrimitives
         {
             if (!active)
                 return;
-            pressed.Add(e.KeyCode);
+            bool firstPress = pressed.Add(e.KeyCode);
             // клавиши движения обрабатываются полностью
             if (e.KeyCode == Keys.W || e.KeyCode == Keys.A || e.KeyCode == Keys.S || e.KeyCode == Keys.D)
             {
                 e.Handled = true;
                 e.SuppressKeyPress = true;
+            }
+            else if (firstPress && ActionKey != null)
+            {
+                ActionKey(this, e);
             }
         }
 

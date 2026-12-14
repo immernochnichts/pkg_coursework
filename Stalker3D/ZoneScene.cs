@@ -8,6 +8,7 @@ using Tao.Platform.Windows;
 using StalkerOutOfPrimitives;
 using StalkerOutOfPrimitives.Gfx;
 using lab14_stasyuk;
+using lab15_stasyuk;
 
 namespace Stalker3D
 {
@@ -33,8 +34,10 @@ namespace Stalker3D
     /// (параллелепипеды, призмы, цилиндры), модели из графических редакторов не используются.
     /// Циклическая анимация: вращаются прожекторы мачты, поднимается и опускается шлагбаум.
     /// По сцене можно ходить (класс FpsController), стены, здания и ограждение непроходимы.
-    /// Кроме того, в сцену загружаются модели из файлов OBJ (ландшафт, УАЗ, БТР, костер); их можно скрыть в меню Настройки,
-    /// тогда сцена возвращается к плоской земле и объектам из примитивов.
+    /// Кроме того, в сцену загружаются модели из файлов OBJ (ландшафт, УАЗ, БТР, костер, канистра и коробки); их можно скрыть
+    /// в меню Настройки, тогда сцена возвращается к плоской земле и объектам из примитивов.
+    /// Системы частиц: по клавише E взрывается канистра (спрайт взрыва, звук, искры, разлет кусков деревянных коробок),
+    /// клавиша R восстанавливает канистру и коробки; в костре горит анимированный огонь со звуком.
     /// </summary>
     public class ZoneScene
     {
@@ -87,6 +90,16 @@ namespace Stalker3D
         // импортированный ландшафт (рельеф с холмами); пока он не загружен или скрыт, земля плоская
         private ModelInstance terrain = new ModelInstance("Models/zone/landscape.obj", "zone", 0f, 0f, 0f, 0f, 1f);
 
+        // взрыв канистры с разрушаемыми коробками и огонь костра (см. lab15_stasyuk)
+        private ExplosionDemo blast;
+        private CampfireFire campfireFire;
+
+        // оси камеры в мировых координатах (для спрайтов, повернутых к наблюдателю) и признак паузы (открыто меню)
+        private float[] viewMatrix = new float[16];
+        private float[] camRight = { 1f, 0f, 0f };
+        private float[] camUp = { 0f, 1f, 0f };
+        private bool paused = false;
+
         public ZoneScene(SimpleOpenGlControl openGlControl, FpsController controller)
         {
             AnT = openGlControl;
@@ -105,7 +118,14 @@ namespace Stalker3D
         public bool InputEnabled
         {
             get { return fps.Active; }
-            set { fps.Active = value && isOpen; }
+            set
+            {
+                fps.Active = value && isOpen;
+                paused = !value;
+                // пока открыто меню, звуки не должны звучать
+                if (!value)
+                    StopSounds();
+            }
         }
 
         // ---------------------------------------------------------
@@ -169,6 +189,12 @@ namespace Stalker3D
 
             isOpen = true;
             fps.Attach();
+            fps.ActionKey += new KeyEventHandler(OnActionKey);
+            paused = false;
+
+            // при каждом открытии сцены канистра и коробки стоят на месте
+            if (blast != null)
+                blast.Restore();
         }
 
         public void Close()
@@ -176,8 +202,14 @@ namespace Stalker3D
             if (!isOpen)
                 return;
 
+            fps.ActionKey -= new KeyEventHandler(OnActionKey);
             fps.Detach();
             AnT.Resize -= new EventHandler(AnT_Resize);
+
+            if (blast != null)
+                blast.Shutdown();
+            if (campfireFire != null)
+                campfireFire.Shutdown();
             clock.Stop();
 
             Glu.gluDeleteQuadric(quadric);
@@ -269,10 +301,64 @@ namespace Stalker3D
             btr.Centered = true;
             models.Add(btr);
 
+            // канистра и три коробки на траве рядом с БТР (коробки создаются внутри ExplosionDemo при загрузке моделей)
+            blast = new ExplosionDemo(14.0f, 8.6f, -20f);
+            blast.GroundHeight = GroundAt;
+            blast.Collides = DebrisCollides;
+
             // костер стоит на месте убранного штабеля ящиков перед входом в казарму; модель из игры крупная, поэтому масштаб 0,5
             ModelInstance fire = new ModelInstance("Models/zone/campfire.obj", "zone/models", -16.1f, 0f, -9.2f, 0f, 0.5f);
             fire.Centered = true;
             models.Add(fire);
+
+            // огонь в бочке костра: нижний край пламени внутри бочки, центр совпадает с центром бочки
+            campfireFire = new CampfireFire(-16.045f, 0.85f, -9.10f, 1.9f);
+        }
+
+        // высота земли под точкой плана: поверхность импортированного ландшафта или плоскость y = 0
+        private float GroundAt(float x, float z)
+        {
+            float h;
+            if (terrain.GetGroundHeight(x, z, out h))
+                return h;
+            return 0f;
+        }
+
+        // обломки отскакивают от забора, зданий и техники ниже высоты забора (выше они пролетают)
+        private bool DebrisCollides(float x, float y, float z)
+        {
+            return y < 2.5f && Blocked(x, z);
+        }
+
+        // клавиши действий: E - взрыв канистры, R - восстановление канистры и коробок
+        private void OnActionKey(object sender, KeyEventArgs e)
+        {
+            if (!isOpen || blast == null)
+                return;
+            if (e.KeyCode == Keys.E)
+                blast.Trigger(time, fps.X, fps.Z);
+            else if (e.KeyCode == Keys.R)
+                blast.Restore();
+        }
+
+        private void StopSounds()
+        {
+            if (blast != null)
+                blast.StopSound();
+            if (campfireFire != null)
+                campfireFire.StopSound();
+        }
+
+        // оси камеры в мировых координатах берутся из матрицы вида (вызывать сразу после fps.ApplyView())
+        private void CaptureCameraAxes()
+        {
+            Gl.glGetFloatv(Gl.GL_MODELVIEW_MATRIX, viewMatrix);
+            camRight[0] = viewMatrix[0];
+            camRight[1] = viewMatrix[4];
+            camRight[2] = viewMatrix[8];
+            camUp[0] = viewMatrix[1];
+            camUp[1] = viewMatrix[5];
+            camUp[2] = viewMatrix[9];
         }
 
         // камера идет по рельефу ландшафта: высота глаз отсчитывается от поверхности земли под наблюдателем
@@ -287,6 +373,10 @@ namespace Stalker3D
 
         private bool Blocked(float x, float z)
         {
+            // канистра и целые коробки (разрушенные не мешают)
+            if (blast != null && blast.Blocks(x, z, PlayerRadius))
+                return true;
+
             for (int i = 0; i < models.Count; i++)
             {
                 if (models[i].Blocks(x, z, PlayerRadius))
@@ -341,6 +431,13 @@ namespace Stalker3D
             Gl.glMatrixMode(Gl.GL_MODELVIEW);
             Gl.glLoadIdentity();
             fps.ApplyView();
+            CaptureCameraAxes();
+
+            // расчет разлета обломков и звука костра
+            if (blast != null)
+                blast.Update(time);
+            if (campfireFire != null)
+                campfireFire.Update(fps.X, fps.Z, ImportedModels.Visible && !paused);
 
             DrawSky();
 
@@ -359,6 +456,7 @@ namespace Stalker3D
             DrawMast();
             DrawBarrier();
             DrawImportedModels();
+            DrawBlendedEffects();
 
             Gl.glFlush();
             AnT.Invalidate();
@@ -726,6 +824,21 @@ namespace Stalker3D
             Gl.glColor3f(1f, 1f, 1f);
             for (int i = 0; i < models.Count; i++)
                 models[i].Draw();
+
+            // канистра и коробки (целые или обломки)
+            if (blast != null)
+                blast.Draw();
+        }
+
+        // прозрачные эффекты рисуются после всех непрозрачных объектов: огонь костра, спрайт взрыва, искры
+        private void DrawBlendedEffects()
+        {
+            if (!ImportedModels.Visible)
+                return;
+            if (campfireFire != null)
+                campfireFire.Draw(time, camRight);
+            if (blast != null)
+                blast.DrawEffects(time, camRight, camUp);
         }
 
         // ---------------------------------------------------------

@@ -103,6 +103,13 @@
     <Compile Include="lab10_stasyuk\RasterFractalPanel.cs" />
     <Compile Include="lab14_stasyuk\anModelLoader.cs" />
     <Compile Include="lab14_stasyuk\ModelInstance.cs" />
+    <Compile Include="lab15_stasyuk\CampfireFire.cs" />
+    <Compile Include="lab15_stasyuk\DestructibleBox.cs" />
+    <Compile Include="lab15_stasyuk\Explosion.cs" />
+    <Compile Include="lab15_stasyuk\ExplosionDemo.cs" />
+    <Compile Include="lab15_stasyuk\Particle.cs" />
+    <Compile Include="lab15_stasyuk\SpriteAnimation.cs" />
+    <Compile Include="lab15_stasyuk\WaveSound.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -154,6 +161,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Sounds\wall_hit.wav">
       <LogicalName>sounds.wall_hit.wav</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sounds\explosion.wav">
+      <LogicalName>sounds.explosion.wav</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sounds\campfire.wav">
+      <LogicalName>sounds.campfire.wav</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Sounds\barrel_hit.wav">
       <LogicalName>sounds.barrel_hit.wav</LogicalName>
