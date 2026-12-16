@@ -39,6 +39,11 @@ namespace Laboratory3D
         private bool isOpen = false;
         private bool inputEnabled = true;
 
+        // оси камеры в мировых координатах (для спрайта взрыва)
+        private float[] viewMatrix = new float[16];
+        private float[] camRight = { 1f, 0f, 0f };
+        private float[] camUp = { 0f, 1f, 0f };
+
         // номер текущего стенда (от 0 до 3)
         private int currentStand = 0;
 
@@ -146,6 +151,7 @@ namespace Laboratory3D
 
             Gl.glDisable(Gl.GL_LIGHTING);
             Gl.glDisable(Gl.GL_LIGHT0);
+            Gl.glDisable(Gl.GL_LIGHT1);
             Gl.glDisable(Gl.GL_DEPTH_TEST);
 
             isOpen = false;
@@ -238,40 +244,19 @@ namespace Laboratory3D
                 case Keys.F5:
                     TextureManager.Reload();
                     break;
-                // R, F: подъем и опускание правой колбы (стенд 4)
+                // R: возврат шара (стенд 1) и сброс стендов со столкновениями
                 case Keys.R:
-                    if (currentStand == 3)
-                        flaskStand.LiftBy(0.03f);
-                    else if (currentStand == 0)
+                    if (currentStand == 0)
                         barrelStand.Reset();
                     else if (cs != null)
                         cs.Reset();
                     else
                         handled = false;
                     break;
-                case Keys.F:
-                    if (currentStand == 3)
-                        flaskStand.LiftBy(-0.03f);
-                    else
-                        handled = false;
-                    break;
-                // Q, E: наклон правой колбы в сторону левой и обратно (стенд 4)
-                case Keys.Q:
-                    if (currentStand == 3)
-                        flaskStand.TiltBy(0.03f);
-                    else
-                        handled = false;
-                    break;
-                case Keys.E:
-                    if (currentStand == 3)
-                        flaskStand.TiltBy(-0.03f);
-                    else
-                        handled = false;
-                    break;
-                // C: комбинированное преобразование - подъем и наклон (повторное нажатие - возврат)
+                // C: полная анимация правой колбы - подъем, наклон над левой колбой и возврат (стенд 4)
                 case Keys.C:
                     if (currentStand == 3)
-                        flaskStand.ToggleCombined();
+                        flaskStand.StartAnimation();
                     else
                         handled = false;
                     break;
@@ -370,7 +355,7 @@ namespace Laboratory3D
             SoundEngine.Muted = currentStand != 2;
             wallStand.Update(dt);
             SoundEngine.Muted = false;
-            flaskStand.Update(dt);
+            flaskStand.Update(dt, StandX(3), StandTop, currentStand == 3);
 
             Gl.glClear(Gl.GL_COLOR_BUFFER_BIT | Gl.GL_DEPTH_BUFFER_BIT);
 
@@ -378,10 +363,13 @@ namespace Laboratory3D
             Gl.glMatrixMode(Gl.GL_MODELVIEW);
             Gl.glLoadIdentity();
             camera.ApplyView();
+            CaptureCameraAxes();
 
             // направленный источник света, закрепленный в мире
             float[] lightPosition = { 0.3f, 1.0f, 0.6f, 0.0f };
             Gl.glLightfv(Gl.GL_LIGHT0, Gl.GL_POSITION, lightPosition);
+            // зеленая подсветка окружения вспышкой химической реакции (стенд 4)
+            flaskStand.ApplyLight();
 
             DrawHall();
             for (int i = 0; i < StandCount; i++)
@@ -394,11 +382,26 @@ namespace Laboratory3D
 
             // прозрачные объекты рисуются в последнюю очередь
             flaskStand.Draw(StandX(3), StandTop);
+            // взрыв над левой колбой: спрайт и искры рисуются после прозрачных объектов
+            flaskStand.DrawEffects(camRight, camUp);
 
             DrawHud();
 
             Gl.glFlush();
             AnT.Invalidate();
+        }
+
+        // оси камеры в мировых координатах берутся из матрицы вида (вызывать сразу после camera.ApplyView()):
+        // спрайт взрыва поворачивается к наблюдателю
+        private void CaptureCameraAxes()
+        {
+            Gl.glGetFloatv(Gl.GL_MODELVIEW_MATRIX, viewMatrix);
+            camRight[0] = viewMatrix[0];
+            camRight[1] = viewMatrix[4];
+            camRight[2] = viewMatrix[8];
+            camUp[0] = viewMatrix[1];
+            camUp[1] = viewMatrix[5];
+            camUp[2] = viewMatrix[9];
         }
 
         // зал: пол из плиток и задняя стена
@@ -553,7 +556,7 @@ namespace Laboratory3D
                     "Stand {0}/{1}   mode: {2}   lift {3:F2}   tilt {4:F1}   {5}",
                     currentStand + 1, StandCount, flaskStand.ModeName, flaskStand.RightLift, flaskStand.RightTilt,
                     camera.Orthographic ? "ortho" : "perspective");
-                hint = "[1-4] stand  [P] projection  [M] mode  [R/F] lift  [Q/E] tilt  [C] lift+tilt";
+                hint = "[1-4] stand  [P] projection  [M] mode  [C] tilt, pour and return (explosion)";
             }
             else
             {

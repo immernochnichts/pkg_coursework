@@ -16,7 +16,7 @@ namespace StalkerOutOfPrimitives.Gfx
     {
         // имена файлов относительно папки Textures
         public const string FloorName = "lab/floor";               // пол зала "Лаборатория" и стенда
-        public const string WallName = "lab/wall";                 // задняя стена зала
+        public const string WallName = "lab/tile_white_01";                 // задняя стена зала
         public const string StandBaseName = "lab/stand_base";      // основание стендов
         public const string StandTopName = "lab/stand_top";        // рабочая поверхность стендов
         public const string BarrelName = "lab/barrel";             // бочка

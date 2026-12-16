@@ -1,5 +1,6 @@
 ﻿using System;
 using Tao.OpenGl;
+using lab15_stasyuk;
 
 namespace Laboratory3D
 {
@@ -21,7 +22,10 @@ namespace Laboratory3D
     /// <summary>
     /// Стенд 4: тела вращения. Две колбы (образующая комбинированная: плоское дно, кривая функции варианта,
     /// прямое горлышко и выступ по краю горлышка) и отдельно стоящее тело вращения, построенное
-    /// строго по функции варианта на всем отрезке [a, b]. Тела пока неподвижны.
+    /// строго по функции варианта на всем отрезке [a, b]. В колбах налита жидкость (она жестко связана с колбой
+    /// и при наклоне не переливается). По клавише запускается полная анимация: правая колба поднимается, наклоняется над левой
+    /// и возвращается на место; на полпути обратно над левой колбой происходит небольшой химический взрыв
+    /// (система частиц, спрайт и звук из лабораторной работы 15).
     /// </summary>
     public class FlaskStand
     {
@@ -44,14 +48,14 @@ namespace Laboratory3D
         public int RenderMode = 2;
 
         // ---------------------------------------------------------
-        // ПОДЪЕМ И НАКЛОН ПРАВОЙ КОЛБЫ
+        // АНИМАЦИЯ ПРАВОЙ КОЛБЫ
         // ---------------------------------------------------------
 
         // конечное положение: высота подъема и угол наклона (положительный угол - наклон в сторону левой колбы)
         public const float MaxLift = 2.0f;
         public const float MaxTilt = 65f;
 
-        // время полного подъема и полного наклона при автоматическом движении (секунды)
+        // время полного подъема и полного наклона (секунды)
         private const float LiftTime = 1.2f;
         private const float TiltTime = 1.6f;
 
@@ -59,8 +63,11 @@ namespace Laboratory3D
         private float liftProgress = 0f;
         private float tiltProgress = 0f;
 
-        // автоматическое движение: 0 - нет, 1 - подъем и наклон, -1 - возврат в исходное положение
+        // направление анимации: 0 - стоит, 1 - подъем и наклон, -1 - возврат в исходное положение
         private int autoDirection = 0;
+
+        // взрыв при возврате уже произошел
+        private bool explosionFired = false;
 
         /// <summary>Текущая высота подъема правой колбы.</summary>
         public float RightLift
@@ -72,6 +79,12 @@ namespace Laboratory3D
         public float RightTilt
         {
             get { return MaxTilt * SmootherStep(tiltProgress); }
+        }
+
+        /// <summary>Анимация идет.</summary>
+        public bool IsAnimating
+        {
+            get { return autoDirection != 0; }
         }
 
         // плавное изменение от 0 до 1 с замедлением в начале и в конце
@@ -94,45 +107,27 @@ namespace Laboratory3D
         }
 
         /// <summary>
-        /// Подъем (delta > 0) или опускание (delta < 0) правой колбы вручную.
+        /// Запуск полной анимации: подъем правой колбы, наклон над левой, затем возврат (сначала выпрямление, затем
+        /// опускание). Пока анимация идет, повторное нажатие игнорируется.
         /// </summary>
-        public void LiftBy(float delta)
-        {
-            autoDirection = 0;
-            liftProgress = Clamp01(liftProgress + delta);
-        }
-
-        /// <summary>
-        /// Наклон (delta > 0, в сторону левой колбы) или возврат (delta < 0) правой колбы вручную.
-        /// </summary>
-        public void TiltBy(float delta)
-        {
-            autoDirection = 0;
-            tiltProgress = Clamp01(tiltProgress + delta);
-        }
-
-        /// <summary>
-        /// Комбинированное преобразование: подъем с последующим наклоном; повторное нажатие
-        /// возвращает колбу в исходное положение (сначала выпрямление, затем опускание).
-        /// Нажатие во время движения меняет направление движения на противоположное.
-        /// </summary>
-        public void ToggleCombined()
+        public void StartAnimation()
         {
             if (autoDirection != 0)
-            {
-                autoDirection = -autoDirection;
                 return;
-            }
-            // если колба ближе к исходному положению - поднимаем, иначе - возвращаем
-            float progress = (liftProgress + tiltProgress) / 2f;
-            autoDirection = progress < 0.5f ? 1 : -1;
+            autoDirection = 1;
+            explosionFired = false;
         }
 
         /// <summary>
-        /// Обновление автоматического движения правой колбы.
+        /// Обновление анимации и эффектов. standX - координата центра стенда, standTop - высота его поверхности,
+        /// audible - стенд на экране (звук слышен только на нем).
         /// </summary>
-        public void Update(float dt)
+        public void Update(float dt, float standX, float standTop, bool audible)
         {
+            clock += dt;
+            this.standX = standX;
+            this.standTop = standTop;
+
             if (autoDirection > 0)
             {
                 // сначала подъем, затем наклон
@@ -140,8 +135,13 @@ namespace Laboratory3D
                     liftProgress = Clamp01(liftProgress + dt / LiftTime);
                 else if (tiltProgress < 1f)
                     tiltProgress = Clamp01(tiltProgress + dt / TiltTime);
-                else
-                    autoDirection = 0;
+
+                // колба полностью наклонена над левой - начинается возврат
+                if (liftProgress >= 1f && tiltProgress >= 1f)
+                {
+                    autoDirection = -1;
+                    explosionFired = false;
+                }
             }
             else if (autoDirection < 0)
             {
@@ -150,13 +150,126 @@ namespace Laboratory3D
                     tiltProgress = Clamp01(tiltProgress - dt / TiltTime);
                 else if (liftProgress > 0f)
                     liftProgress = Clamp01(liftProgress - dt / LiftTime);
-                else
+
+                // на полпути к исходному положению (среднее значение подъема и наклона равно 0,5) - взрыв над левой колбой
+                if (!explosionFired && (liftProgress + tiltProgress) / 2f <= 0.5f)
+                {
+                    explosionFired = true;
+                    Explode(audible);
+                }
+
+                if (tiltProgress <= 0f && liftProgress <= 0f)
                     autoDirection = 0;
             }
         }
 
+        // ---------------------------------------------------------
+        // ХИМИЧЕСКАЯ РЕАКЦИЯ НАД ЛЕВОЙ КОЛБОЙ
+        // ---------------------------------------------------------
+
+        // эпицентр: немного выше горлышка левой колбы
+        private const float ExplosionHeight = (float)NeckTop + 0.2f;
+
+        // время анимации (с), общее для всех эффектов; положение стенда запоминается при обновлении
+        private float clock = 0f;
+        private float standX = 0f;
+        private float standTop = 0.56f;
+
+        private Explosion sparks;           // брызги реакции: мелкие светящиеся зеленые частицы, летящие вверх из горлышка
+        private ChemicalBurst burst;        // вспышка и облако зеленого дыма
+        private WaveSound explosionSound;
+        private bool soundTried = false;
+        private bool explosionActive = false;
+
+        // громкость звука реакции (0..1): запись громкая, поэтому берется небольшая доля
+        private const float ExplosionVolume = 0.3f;
+
+        // брызги вылетают вверх из горлышка внутри конуса с половинным углом 40 градусов
+        private void CreateEffects()
+        {
+            sparks = new Explosion(0f, 0f, 0f, 2.6f, 60);
+            sparks.SizeScale = 0.35f;
+            sparks.LifeScale = 0.6f;
+            sparks.SetColors(0.85f, 1.0f, 0.55f, 0.10f, 0.55f, 0.10f);
+            sparks.SetDirection(0f, 1f, 0f, 40f);
+            sparks.GroundHeight = delegate(float x, float z) { return standTop; };
+
+            burst = new ChemicalBurst();
+        }
+
+        private void Explode(bool audible)
+        {
+            float x = standX + LeftFlaskX;
+            float y = standTop + ExplosionHeight;
+
+            sparks.SetNewPosition(x, y, 0f);
+            sparks.Boooom(clock);
+            burst.Start(x, y, 0f, clock);
+            explosionActive = true;
+
+            if (audible)
+            {
+                if (!soundTried)
+                {
+                    soundTried = true;
+                    explosionSound = WaveSound.FromResource("sounds.buzz_hit.wav");
+                }
+                if (explosionSound != null)
+                    explosionSound.Play(ExplosionVolume);
+            }
+        }
+
+        // сила вспышки реакции от 1 до 0
+        private float ReactionFlash
+        {
+            get { return explosionActive ? burst.FlashIntensity(clock) : 0f; }
+        }
+
+        /// <summary>
+        /// Подсветка окружения вспышкой: на короткое время включается зеленый точечный источник света над левой колбой.
+        /// Вызывается после установки матрицы вида и основного света, до рисования объектов.
+        /// </summary>
+        public void ApplyLight()
+        {
+            float k = ReactionFlash;
+            if (k <= 0.001f)
+            {
+                Gl.glDisable(Gl.GL_LIGHT1);
+                return;
+            }
+
+            // источник немного выдвинут к наблюдателю, чтобы освещать лицевые стороны колб
+            float[] position = { standX + LeftFlaskX, standTop + ExplosionHeight + 0.3f, 0.8f, 1.0f };
+            float[] diffuse = { 0.55f * k, 1.0f * k, 0.60f * k, 1.0f };
+            Gl.glLightfv(Gl.GL_LIGHT1, Gl.GL_POSITION, position);
+            Gl.glLightfv(Gl.GL_LIGHT1, Gl.GL_DIFFUSE, diffuse);
+            Gl.glLightf(Gl.GL_LIGHT1, Gl.GL_CONSTANT_ATTENUATION, 1.0f);
+            Gl.glLightf(Gl.GL_LIGHT1, Gl.GL_LINEAR_ATTENUATION, 0.45f);
+            Gl.glLightf(Gl.GL_LIGHT1, Gl.GL_QUADRATIC_ATTENUATION, 0.12f);
+            Gl.glEnable(Gl.GL_LIGHT1);
+        }
+
+        /// <summary>
+        /// Рисует вспышку, дым и брызги (после прозрачных объектов). right и up - оси камеры в мировых координатах:
+        /// вспышка и клубы дыма всегда повернуты к наблюдателю.
+        /// </summary>
+        public void DrawEffects(float[] right, float[] up)
+        {
+            if (!explosionActive)
+                return;
+
+            SpriteAnimation.BeginBlend();
+            burst.Draw(clock, right, up);
+            SpriteAnimation.EndBlend();
+
+            sparks.Calculate(clock);
+            if (!burst.IsActive && !sparks.IsActive)
+                explosionActive = false;
+        }
+
         private BodyView flask;
         private BodyView variantBody;
+        private BodyView liquid;
 
         public string ModeName
         {
@@ -181,6 +294,8 @@ namespace Laboratory3D
         {
             flask = new BodyView(CreateFlaskBody());
             variantBody = new BodyView(CreateVariantBody());
+            liquid = new BodyView(CreateLiquidBody());
+            CreateEffects();
         }
 
         public void Destroy()
@@ -189,6 +304,15 @@ namespace Laboratory3D
                 flask.Destroy();
             if (variantBody != null)
                 variantBody.Destroy();
+            if (liquid != null)
+                liquid.Destroy();
+            if (explosionSound != null)
+            {
+                explosionSound.Dispose();
+                explosionSound = null;
+            }
+            soundTried = false;
+            explosionActive = false;
         }
 
         // переключение режима отрисовки
@@ -245,6 +369,47 @@ namespace Laboratory3D
             return body;
         }
 
+        // жидкость: уровень - 14 из 24 отрезков кривой корпуса (немного выше середины), зазор до стекла и поднятие над дном
+        private const int LiquidSteps = 14;
+        private const double LiquidInset = 0.05;
+        private const double LiquidBottom = 0.04;
+
+        /// <summary>
+        /// Образующая жидкости: повторяет корпус колбы с небольшим зазором до стекла и обрывается на уровне жидкости;
+        /// поверхность жидкости - плоский диск. Жидкость жестко связана с колбой и при наклоне не переливается.
+        /// </summary>
+        private static RevolutionBody CreateLiquidBody()
+        {
+            RevolutionBody body = new RevolutionBody();
+
+            double step = (VariantFunction.B - VariantFunction.A) / VariantFunction.N;
+            double xNeck = VariantFunction.A + 22 * step;
+            double kr = BaseRadius / VariantFunction.F(VariantFunction.B);
+            double kh = BodyHeight / (VariantFunction.B - xNeck);
+
+            // дно жидкости: центр и край (край задан дважды, чтобы между дном и стенкой было четкое ребро)
+            body.AddPoint(0, LiquidBottom);
+            body.AddPoint(BaseRadius - LiquidInset, LiquidBottom);
+            body.AddPoint(BaseRadius - LiquidInset, LiquidBottom);
+
+            // стенка: те же точки кривой, что у корпуса колбы
+            double rTop = 0;
+            for (int m = 1; m <= LiquidSteps; m++)
+            {
+                double x = VariantFunction.B - (VariantFunction.B - xNeck) * m / CurveSteps;
+                rTop = kr * VariantFunction.F(x) - LiquidInset;
+                body.AddPoint(rTop, kh * (VariantFunction.B - x));
+            }
+
+            // поверхность жидкости: горизонтальный диск
+            double yTop = BodyHeight * LiquidSteps / CurveSteps;
+            body.AddPoint(rTop, yTop);
+            body.AddPoint(0, yTop);
+
+            body.Build();
+            return body;
+        }
+
         /// <summary>
         /// Тело вращения строго по варианту: образующая задается функцией Y = f(x) на всем отрезке [a, b]
         /// в n + 1 узлах Xi = a + i * h, h = (b - a) / n, Yi = f(Xi). Расстояние до оси равно Yi
@@ -276,6 +441,16 @@ namespace Laboratory3D
         /// </summary>
         public void Draw(float standX, float standTop)
         {
+            // жидкость в колбах (в режиме поверхности): рисуется до стекла, чтобы просвечивать сквозь него
+            if (RenderMode == 2)
+            {
+                // во время вспышки жидкость в левой колбе ненадолго светлеет
+                float flash = ReactionFlash;
+                DrawLiquid(standX + LeftFlaskX, standTop, 0f, 0f,
+                    0.30f + 0.60f * flash, 0.85f + 0.15f * flash, 0.40f + 0.20f * flash);
+                DrawLiquid(standX + RightFlaskX, standTop, RightLift, RightTilt, 0.30f, 0.55f, 1.00f);
+            }
+
             // две колбы
             DrawBody(flask, standX + LeftFlaskX, standTop, 0f, 0f, 1f, 0.65f, 0.85f, 0.92f);
             // правая колба: подъем и наклон
@@ -284,6 +459,35 @@ namespace Laboratory3D
             // тело по варианту: нижний узел (x = a) находится ниже начала координат, поэтому тело приподнимается
             float lift = (float)(-VariantFunction.A * VariantBodyScale);
             DrawBody(variantBody, standX + VariantBodyX, standTop + lift, 0f, 0f, VariantBodyScale, 0.95f, 0.75f, 0.35f);
+        }
+
+        // жидкость в колбе: те же перенос, подъем и наклон, что и у колбы
+        private void DrawLiquid(float x, float y, float lift, float tilt, float r, float g, float b)
+        {
+            float[] specular = { 0.6f, 0.6f, 0.6f, 1.0f };
+            float[] noSpecular = { 0.0f, 0.0f, 0.0f, 1.0f };
+
+            Gl.glPushMatrix();
+            Gl.glTranslatef(x, y, 0f);
+            if (lift != 0f)
+                Gl.glTranslatef(0f, lift, 0f);
+            if (tilt != 0f)
+                Gl.glRotatef(tilt, 0f, 0f, 1f);
+            Gl.glRotatef(-90f, 1f, 0f, 0f);
+
+            Gl.glMaterialfv(Gl.GL_FRONT_AND_BACK, Gl.GL_SPECULAR, specular);
+            Gl.glMaterialf(Gl.GL_FRONT_AND_BACK, Gl.GL_SHININESS, 40f);
+            Gl.glEnable(Gl.GL_BLEND);
+            Gl.glBlendFunc(Gl.GL_SRC_ALPHA, Gl.GL_ONE_MINUS_SRC_ALPHA);
+            Gl.glEnable(Gl.GL_CULL_FACE);
+            Gl.glCullFace(Gl.GL_BACK);
+            Gl.glColor4f(r, g, b, 0.85f);
+            Gl.glCallList(liquid.ListSurface);
+            Gl.glDisable(Gl.GL_CULL_FACE);
+            Gl.glDisable(Gl.GL_BLEND);
+            Gl.glMaterialfv(Gl.GL_FRONT_AND_BACK, Gl.GL_SPECULAR, noSpecular);
+
+            Gl.glPopMatrix();
         }
 
         private void DrawBody(BodyView body, float x, float y, float lift, float tilt, float scale, float r, float g, float b)

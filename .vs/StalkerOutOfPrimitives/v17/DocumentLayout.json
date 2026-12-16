@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|c:\\users\\\u0430\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u043F\u043A\u0433\\stalkeroutofprimitives\\stalker3d\\zonescene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:stalker3d\\zonescene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|c:\\users\\\u0430\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u043F\u043A\u0433\\stalkeroutofprimitives\\gfx\\gametextures.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:gfx\\gametextures.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\laboratory3d\\laboratoryscene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:laboratory3d\\laboratoryscene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab10_stasyuk\\anfractal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:lab10_stasyuk\\anfractal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab10_stasyuk\\rasterfractalpanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:lab10_stasyuk\\rasterfractalpanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\orbitcamera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:orbitcamera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\fpscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -15,8 +31,20 @@
       "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:pdagame\\pdagamescene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\stalker3d\\hollowwalls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:stalker3d\\hollowwalls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\wavesound.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:lab15_stasyuk\\wavesound.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\particle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:lab15_stasyuk\\particle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\explosiondemo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:lab15_stasyuk\\explosiondemo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\explosion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:lab15_stasyuk\\explosion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab14_stasyuk\\anmodelloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -27,8 +55,24 @@
       "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:lab14_stasyuk\\modelinstance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\gfx\\texturemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:gfx\\texturemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\gfx\\textured.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:gfx\\textured.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\gfx\\texture.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:gfx\\texture.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\stalker3d\\zonescene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:stalker3d\\zonescene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\stalker3d\\hollowwalls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|solutionrelative:stalker3d\\hollowwalls.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{612CDDB8-B8ED-4C79-8626-BE3DA1DABC37}|StalkerOutOfPrimitives.csproj|C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\laboratory3d\\collisionstand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -42,7 +86,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -58,20 +102,140 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ZoneScene.cs",
-              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Stalker3D\\ZoneScene.cs",
-              "RelativeDocumentMoniker": "Stalker3D\\ZoneScene.cs",
-              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Stalker3D\\ZoneScene.cs",
-              "RelativeToolTip": "Stalker3D\\ZoneScene.cs",
-              "ViewState": "AgIAAFMAAAAAAAAAAAAawBIAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "LaboratoryScene.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Laboratory3D\\LaboratoryScene.cs",
+              "RelativeDocumentMoniker": "Laboratory3D\\LaboratoryScene.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Laboratory3D\\LaboratoryScene.cs",
+              "RelativeToolTip": "Laboratory3D\\LaboratoryScene.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwCQAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T17:04:21.178Z",
+              "WhenOpened": "2026-12-15T13:00:04.492Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RasterFractalPanel.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab10_stasyuk\\RasterFractalPanel.cs",
+              "RelativeDocumentMoniker": "lab10_stasyuk\\RasterFractalPanel.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab10_stasyuk\\RasterFractalPanel.cs",
+              "RelativeToolTip": "lab10_stasyuk\\RasterFractalPanel.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T11:42:56.34Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "anFractal.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab10_stasyuk\\anFractal.cs",
+              "RelativeDocumentMoniker": "lab10_stasyuk\\anFractal.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab10_stasyuk\\anFractal.cs",
+              "RelativeToolTip": "lab10_stasyuk\\anFractal.cs",
+              "ViewState": "AgIAAAYBAAAAAAAAAAAwwBUBAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T11:42:39.098Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "OrbitCamera.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\OrbitCamera.cs",
+              "RelativeDocumentMoniker": "OrbitCamera.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\OrbitCamera.cs",
+              "RelativeToolTip": "OrbitCamera.cs",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T11:42:24.549Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "WaveSound.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\WaveSound.cs",
+              "RelativeDocumentMoniker": "lab15_stasyuk\\WaveSound.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\WaveSound.cs",
+              "RelativeToolTip": "lab15_stasyuk\\WaveSound.cs",
+              "ViewState": "AgIAABMBAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T11:38:33.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Particle.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\Particle.cs",
+              "RelativeDocumentMoniker": "lab15_stasyuk\\Particle.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\Particle.cs",
+              "RelativeToolTip": "lab15_stasyuk\\Particle.cs",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T11:37:50.903Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GameTextures.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Gfx\\GameTextures.cs",
+              "RelativeDocumentMoniker": "Gfx\\GameTextures.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Gfx\\GameTextures.cs",
+              "RelativeToolTip": "Gfx\\GameTextures.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACAAAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T10:56:14.394Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 9,
+              "Title": "ExplosionDemo.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\ExplosionDemo.cs",
+              "RelativeDocumentMoniker": "lab15_stasyuk\\ExplosionDemo.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\ExplosionDemo.cs",
+              "RelativeToolTip": "lab15_stasyuk\\ExplosionDemo.cs",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T11:35:51.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Explosion.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\Explosion.cs",
+              "RelativeDocumentMoniker": "lab15_stasyuk\\Explosion.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab15_stasyuk\\Explosion.cs",
+              "RelativeToolTip": "lab15_stasyuk\\Explosion.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T11:35:45.333Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "TextureManager.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Gfx\\TextureManager.cs",
+              "RelativeDocumentMoniker": "Gfx\\TextureManager.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Gfx\\TextureManager.cs",
+              "RelativeToolTip": "Gfx\\TextureManager.cs",
+              "ViewState": "AgIAAPQAAAAAAAAAAAAcwJgBAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T11:00:37.367Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PdaGameScene.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\PdaGame\\PdaGameScene.cs",
+              "RelativeDocumentMoniker": "PdaGame\\PdaGameScene.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\PdaGame\\PdaGameScene.cs",
+              "RelativeToolTip": "PdaGame\\PdaGameScene.cs",
+              "ViewState": "AgIAAMUEAAAAAAAAAAAYwBADAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T12:06:14.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "FpsController.cs",
               "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\FpsController.cs",
               "RelativeDocumentMoniker": "FpsController.cs",
@@ -83,19 +247,55 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "PdaGameScene.cs",
-              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\PdaGame\\PdaGameScene.cs",
-              "RelativeDocumentMoniker": "PdaGame\\PdaGameScene.cs",
-              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\PdaGame\\PdaGameScene.cs",
-              "RelativeToolTip": "PdaGame\\PdaGameScene.cs",
-              "ViewState": "AgIAAEQCAAAAAAAAAAAuwFUCAAArAAAAAAAAAA==",
+              "DocumentIndex": 15,
+              "Title": "Texture.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Gfx\\Texture.cs",
+              "RelativeDocumentMoniker": "Gfx\\Texture.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Gfx\\Texture.cs",
+              "RelativeToolTip": "Gfx\\Texture.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T12:06:14.246Z"
+              "WhenOpened": "2026-12-14T10:58:20.007Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 16,
+              "Title": "ZoneScene.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Stalker3D\\ZoneScene.cs",
+              "RelativeDocumentMoniker": "Stalker3D\\ZoneScene.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Stalker3D\\ZoneScene.cs",
+              "RelativeToolTip": "Stalker3D\\ZoneScene.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAawBIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T17:04:21.178Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ModelInstance.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab14_stasyuk\\ModelInstance.cs",
+              "RelativeDocumentMoniker": "lab14_stasyuk\\ModelInstance.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab14_stasyuk\\ModelInstance.cs",
+              "RelativeToolTip": "lab14_stasyuk\\ModelInstance.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAzwGsAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T22:13:36.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "anModelLoader.cs",
+              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab14_stasyuk\\anModelLoader.cs",
+              "RelativeDocumentMoniker": "lab14_stasyuk\\anModelLoader.cs",
+              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab14_stasyuk\\anModelLoader.cs",
+              "RelativeToolTip": "lab14_stasyuk\\anModelLoader.cs",
+              "ViewState": "AgIAAC4CAAAAAAAAAAAQwDMCAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T22:10:42.64Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
               "Title": "HollowWalls.cs",
               "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Stalker3D\\HollowWalls.cs",
               "RelativeDocumentMoniker": "Stalker3D\\HollowWalls.cs",
@@ -107,43 +307,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ModelInstance.cs",
-              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab14_stasyuk\\ModelInstance.cs",
-              "RelativeDocumentMoniker": "lab14_stasyuk\\ModelInstance.cs",
-              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab14_stasyuk\\ModelInstance.cs",
-              "RelativeToolTip": "lab14_stasyuk\\ModelInstance.cs",
-              "ViewState": "AgIAAG8AAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T22:13:36.39Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "anModelLoader.cs",
-              "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab14_stasyuk\\anModelLoader.cs",
-              "RelativeDocumentMoniker": "lab14_stasyuk\\anModelLoader.cs",
-              "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\lab14_stasyuk\\anModelLoader.cs",
-              "RelativeToolTip": "lab14_stasyuk\\anModelLoader.cs",
-              "ViewState": "AgIAAPICAAAAAAAAAAAcwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T22:10:42.64Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 14,
               "Title": "Textured.cs",
               "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Gfx\\Textured.cs",
               "RelativeDocumentMoniker": "Gfx\\Textured.cs",
               "ToolTip": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Gfx\\Textured.cs",
               "RelativeToolTip": "Gfx\\Textured.cs",
-              "ViewState": "AgIAACIAAAAAAAAAAIAwwDUAAAApAAAAAAAAAA==",
+              "ViewState": "AgIAAIsAAAAAAAAAAADwvzUAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T22:56:02.132Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 18,
               "Title": "CollisionStand.cs",
               "DocumentMoniker": "C:\\Users\\\u0410\u043B\u0451\u043D\u0443\u0448\u0435\u043A\\Desktop\\study\\4 \u043A\u0443\u0440\u0441\\\u041F\u041A\u0413\\StalkerOutOfPrimitives\\Laboratory3D\\CollisionStand.cs",
               "RelativeDocumentMoniker": "Laboratory3D\\CollisionStand.cs",

@@ -104,6 +104,7 @@
     <Compile Include="lab14_stasyuk\anModelLoader.cs" />
     <Compile Include="lab14_stasyuk\ModelInstance.cs" />
     <Compile Include="lab15_stasyuk\CampfireFire.cs" />
+    <Compile Include="lab15_stasyuk\ChemicalBurst.cs" />
     <Compile Include="lab15_stasyuk\DestructibleBox.cs" />
     <Compile Include="lab15_stasyuk\Explosion.cs" />
     <Compile Include="lab15_stasyuk\ExplosionDemo.cs" />
@@ -164,6 +165,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Sounds\explosion.wav">
       <LogicalName>sounds.explosion.wav</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sounds\buzz_hit.wav">
+      <LogicalName>sounds.buzz_hit.wav</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Sounds\campfire.wav">
       <LogicalName>sounds.campfire.wav</LogicalName>

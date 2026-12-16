@@ -63,6 +63,14 @@ namespace lab15_stasyuk
             power[2] = z;
         }
 
+        /// <summary>Вектор ускорения свободного падения; по умолчанию (0, -9.8, 0). Для дыма можно задать подъемную силу.</summary>
+        public void SetGravity(float x, float y, float z)
+        {
+            grav[0] = x;
+            grav[1] = y;
+            grav[2] = z;
+        }
+
         public void SetAttenuation(float newValue)
         {
             attenuation = newValue;
@@ -127,6 +135,19 @@ namespace lab15_stasyuk
             spin[0] *= factor;
             spin[1] *= factor;
             spin[2] *= factor;
+        }
+
+        /// <summary>Сопротивление воздуха: скорость затухает по экспоненте с коэффициентом coefficient (1/с) за время dTime.</summary>
+        public void Drag(float coefficient, float dTime)
+        {
+            if (dTime < 0f)
+                dTime = 0f;
+            if (dTime > 0.1f)
+                dTime = 0.1f;
+            float k = (float)Math.Exp(-coefficient * dTime);
+            speed[0] *= k;
+            speed[1] *= k;
+            speed[2] *= k;
         }
 
         public void ZeroVerticalSpeed()
