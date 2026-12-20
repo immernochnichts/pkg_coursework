@@ -382,8 +382,8 @@ namespace Laboratory3D
             // касание поверхности стенда: без отскока, шар продолжает катиться
             if (ballY <= BallRadius)
             {
-                if (ballVy < -0.5f)
-                    SoundEngine.FloorImpact(-ballVy);
+                //if (ballVy < -0.5f)
+                //    SoundEngine.FloorImpact(-ballVy);
                 ballY = BallRadius;
                 ballVy = 0f;
                 omega = ballVx / BallRadius;

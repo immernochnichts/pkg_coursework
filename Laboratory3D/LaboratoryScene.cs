@@ -447,7 +447,7 @@ namespace Laboratory3D
             // задняя стена: 1 повторение текстуры на 3 единицы длины
             Textured.Begin(GameTextures.Wall);
             Textured.Color(0.36f, 0.40f, 0.39f, false);
-            Textured.WallQuad(x0, 0f, -x0, 9f, z0, 1f / 3f);
+            Textured.WallQuad(x0, 0f, -x0, 9f, z0, 1f / 9f);
             Textured.End();
         }
 

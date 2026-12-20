@@ -320,8 +320,8 @@ namespace Laboratory3D
             if (hit)
             {
                 float speed = b.CurrentSpeed;
-                if (speed > 0.05f)
-                    SoundEngine.EdgeStop(speed, b.Mass);
+                //if (speed > 0.05f)
+                //    SoundEngine.EdgeStop(speed, b.Mass);
                 b.Vx = 0f;
                 b.Vz = 0f;
             }

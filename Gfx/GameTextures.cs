@@ -15,12 +15,12 @@ namespace StalkerOutOfPrimitives.Gfx
     public static class GameTextures
     {
         // имена файлов относительно папки Textures
-        public const string FloorName = "lab/floor";               // пол зала "Лаборатория" и стенда
-        public const string WallName = "lab/tile_white_01";                 // задняя стена зала
-        public const string StandBaseName = "lab/stand_base";      // основание стендов
-        public const string StandTopName = "lab/stand_top";        // рабочая поверхность стендов
-        public const string BarrelName = "lab/barrel";             // бочка
-        public const string BallName = "lab/ball";                 // шары
+        public const string FloorName = "lab/crete_pol_t";               // пол зала "Лаборатория" и стенда
+        public const string WallName = "lab/crete_plitka_qllab";   // задняя стена зала
+        public const string StandBaseName = "lab/ston_beton_ch_15";      // основание стендов
+        public const string StandTopName = "lab/ston_mramor_iov";        // рабочая поверхность стендов
+        public const string BarrelName = "lab/mtl_bochka_01";             // бочка
+        public const string BallName = "lab/mtl_pod_01";                 // шары
         public const string WallBlockName = "lab/wall_block";      // стена на стенде 3
         public const string GroundName = "lab/ground";             // земля в сцене "Зона"
 

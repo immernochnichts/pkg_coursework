@@ -256,11 +256,15 @@ namespace Laboratory3D
         // цвет боковой поверхности: темно-серый, ребра темнее, с легкой неравномерностью (потертость)
         private static void SideColor(float u, double theta, out float r, out float g, out float b)
         {
-            float rib = Math.Min(1f, RibAmount(u));
-            float streak = 1f + 0.08f * (float)Math.Sin(5.0 * theta + 3.0 * u) + 0.05f * (float)Math.Sin(11.0 * theta - 7.0 * u);
-            r = (0.27f + (0.20f - 0.27f) * rib) * streak;
-            g = (0.28f + (0.21f - 0.28f) * rib) * streak;
-            b = (0.29f + (0.22f - 0.29f) * rib) * streak;
+            //float rib = Math.Min(1f, RibAmount(u));
+            //float streak = 1f + 0.08f * (float)Math.Sin(5.0 * theta + 3.0 * u) + 0.05f * (float)Math.Sin(11.0 * theta - 7.0 * u);
+            //r = (0.27f + (0.20f - 0.27f) * rib) * streak;
+            //g = (0.28f + (0.21f - 0.28f) * rib) * streak;
+            //b = (0.29f + (0.22f - 0.29f) * rib) * streak;
+
+            r = 1f;
+            g = 1f;
+            b = 1f;
         }
 
         // ---------------------------------------------------------
